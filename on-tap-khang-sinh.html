@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn tập Thuốc Kháng Sinh</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-muted: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #0f766e;
+      --primary-light: #ccfbf1;
+      --primary-hover: #0d9488;
+      --accent: #0284c7;
+      --accent-light: #e0f2fe;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --err: #b91c1c;
+      --err-bg: #fee2e2;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .title-wrap h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .title-wrap p {
+      margin: 2px 0 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .progress-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .progress-pill strong {
+      color: var(--primary);
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    select, input[type="text"], button.btn {
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    select, input[type="text"] {
+      padding: 7px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
+    }
+
+    select:focus, input[type="text"]:focus {
+      border-color: var(--primary);
+    }
+
+    button.btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    button.btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    button.btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    button.btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    button.btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      color: #fff;
+    }
+
+    button.btn-ok {
+      background: var(--ok-bg);
+      border-color: #86efac;
+      color: var(--ok);
+    }
+
+    button.btn-ok:hover:not(:disabled) {
+      background: #bbf7d0;
+      color: var(--ok);
+    }
+
+    button.btn-warn {
+      background: var(--warn-bg);
+      border-color: #fcd34d;
+      color: var(--warn);
+    }
+
+    button.btn-warn:hover:not(:disabled) {
+      background: #fde68a;
+      color: var(--warn);
+    }
+
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    /* Flashcard */
+    .flashcard-area {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--accent-light);
+      color: var(--accent);
+    }
+
+    .badge.ok {
+      background: var(--ok-bg);
+      color: var(--ok);
+    }
+
+    .badge.warn {
+      background: var(--warn-bg);
+      color: var(--warn);
+    }
+
+    .flashcard {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      min-height: 290px;
+      padding: 24px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+      user-select: none;
+    }
+
+    .flashcard:hover {
+      border-color: #cbd5e1;
+    }
+
+    .flashcard-side-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .flashcard-body {
+      margin: 18px 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .flashcard-prompt {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text);
+      text-align: center;
+    }
+
+    .flashcard-sub {
+      margin-top: 8px;
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .answer-grid {
+      display: grid;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .answer-item {
+      background: var(--surface-muted);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.93rem;
+    }
+
+    .answer-item .lbl {
+      font-weight: 700;
+      color: var(--primary);
+      display: block;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .flashcard-hint {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .kbd-tip {
+      text-align: center;
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Matching game */
+    .match-status {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .match-board {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .match-col-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      padding-left: 4px;
+    }
+
+    .match-tile {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      text-align: left;
+      font-size: 0.92rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.14s ease;
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    .match-tile:hover:not(.matched) {
+      border-color: var(--accent);
+    }
+
+    .match-tile.selected {
+      border-color: var(--accent);
+      background: var(--accent-light);
+    }
+
+    .match-tile.matched {
+      border-color: #86efac;
+      background: var(--ok-bg);
+      color: var(--ok);
+      cursor: default;
+      opacity: 0.85;
+    }
+
+    .match-tile.wrong {
+      border-color: var(--err);
+      background: var(--err-bg);
+      color: var(--err);
+      animation: shake 0.3s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    .match-feedback {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      display: none;
+    }
+
+    .match-feedback.show {
+      display: block;
+    }
+
+    .match-feedback.ok {
+      background: var(--ok-bg);
+      color: var(--ok);
+      border: 1px solid #86efac;
+    }
+
+    .match-feedback.err {
+      background: var(--err-bg);
+      color: var(--err);
+      border: 1px solid #fca5a5;
+    }
+
+    /* Quiz */
+    .quiz-card {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .quiz-q {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin: 8px 0 16px;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 10px;
+    }
+
+    .quiz-opt {
+      text-align: left;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      cursor: pointer;
+      font-size: 0.94rem;
+      color: var(--text);
+      transition: all 0.14s ease;
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+
+    .quiz-opt.correct {
+      background: var(--ok-bg);
+      border-color: #4ade80;
+      color: var(--ok);
+      font-weight: 600;
+    }
+
+    .quiz-opt.wrong {
+      background: var(--err-bg);
+      border-color: #f87171;
+      color: var(--err);
+    }
+
+    .quiz-explain {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--surface-muted);
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .quiz-explain.show {
+      display: block;
+    }
+
+    /* Reference Table */
+    .ref-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .ref-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+
+    .ref-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--surface-muted);
+    }
+
+    .ref-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      font-size: 0.89rem;
+    }
+
+    .ref-box {
+      background: var(--bg);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    .ref-box b {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 640px) {
+      .match-board {
+        grid-template-columns: 1fr;
+      }
+      .flashcard {
+        padding: 18px;
+        min-height: 260px;
+      }
+      .flashcard-prompt {
+        font-size: 1.15rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="title-wrap">
+        <h1>Ôn tập Thuốc Kháng Sinh</h1>
+        <p>Thuốc điển hình · Đích & Cơ chế · Phổ kháng khuẩn · ADR (Theo slide BM Vi sinh Ký sinh)</p>
+      </div>
+      <div class="progress-pill">
+        <span>Đã nhớ: <strong id="masteredCount">0</strong>/<span id="totalCount">0</span> nhóm</span>
+        <button class="btn" id="resetProgressBtn" title="Đặt lại tiến độ" style="padding: 3px 9px; font-size: 0.78rem;">Đặt lại</button>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="Chế độ ôn tập">
+      <button class="tab-btn active" data-tab="flashcard">1. Flashcard</button>
+      <button class="tab-btn" data-tab="match">2. Nối từ</button>
+      <button class="tab-btn" data-tab="quiz">3. Trắc nghiệm</button>
+      <button class="tab-btn" data-tab="ref">4. Bảng tra cứu</button>
+    </nav>
+
+    <!-- PANEL 1: FLASHCARD -->
+    <section id="panel-flashcard" class="panel active">
+      <div class="toolbar">
+        <div class="toolbar-group">
+          <select id="fcMode" aria-label="Kiểu hỏi Flashcard">
+            <option value="group">Nhóm KS → Toàn bộ thông tin</option>
+            <option value="drugs">Tên thuốc → Nhóm, Cơ chế, Phổ & ADR</option>
+            <option value="mech">Cơ chế tác động → Nhóm & Thuốc</option>
+            <option value="adr">ADR đặc trưng → Nhóm & Thuốc</option>
+          </select>
+          <select id="fcTarget" aria-label="Lọc theo đích tác động">
+            <option value="all">Tất cả đích tác động</option>
+            <option value="Vách tế bào">Vách tế bào</option>
+            <option value="Màng tế bào">Màng tế bào</option>
+            <option value="Ribosome 30S">Ribosome 30S</option>
+            <option value="Ribosome 50S">Ribosome 50S</option>
+            <option value="Acid Nucleic">Acid Nucleic</option>
+            <option value="Biến dưỡng (Acid Folic)">Biến dưỡng (Acid Folic)</option>
+          </select>
+        </div>
+        <div class="toolbar-group">
+          <label class="check-label">
+            <input type="checkbox" id="fcOnlyUnknown" />
+            Chỉ thẻ chưa nhớ
+          </label>
+          <button class="btn" id="fcShuffleBtn">Trộn thẻ</button>
+        </div>
+      </div>
+
+      <div class="flashcard-area" id="flashcardArea"></div>
+    </section>
+
+    <!-- PANEL 2: NỐI TỪ -->
+    <section id="panel-match" class="panel">
+      <div class="toolbar">
+        <div class="toolbar-group">
+          <select id="matchCategory" aria-label="Chủ đề nối từ">
+            <option value="mixed">Tổng hợp (Thuốc / Cơ chế / Phổ / ADR)</option>
+            <option value="drugs">Thuốc điển hình ↔ Nhóm kháng sinh</option>
+            <option value="mech">Nhóm / Thuốc ↔ Đích & Cơ chế</option>
+            <option value="spectrum">Nhóm / Thuốc ↔ Phổ kháng khuẩn</option>
+            <option value="adr">Nhóm / Thuốc ↔ ADR đặc trưng</option>
+          </select>
+        </div>
+        <div class="toolbar-group">
+          <button class="btn btn-primary" id="newMatchBtn">Vòng mới (5 cặp)</button>
+        </div>
+      </div>
+
+      <div class="match-status">
+        <span>Chọn 1 thẻ bên <b>Trái</b> rồi bấm thẻ tương ứng bên <b>Phải</b></span>
+        <span>Đã ghép: <b id="matchDone">0</b>/5 · Chọn sai: <b id="matchMistakes">0</b></span>
+      </div>
+
+      <div class="match-board">
+        <div class="match-col">
+          <div class="match-col-title">Nhóm / Thuốc</div>
+          <div id="matchLeft" class="match-col"></div>
+        </div>
+        <div class="match-col">
+          <div class="match-col-title">Đặc điểm tương ứng</div>
+          <div id="matchRight" class="match-col"></div>
+        </div>
+      </div>
+
+      <div id="matchFeedback" class="match-feedback"></div>
+    </section>
+
+    <!-- PANEL 3: TRẮC NGHIỆM -->
+    <section id="panel-quiz" class="panel">
+      <div class="toolbar">
+        <div class="toolbar-group">
+          <select id="quizTopic" aria-label="Chủ đề trắc nghiệm">
+            <option value="all">Tất cả nội dung</option>
+            <option value="drugs">Nhận diện thuốc điển hình</option>
+            <option value="mech">Đích & Cơ chế tác động</option>
+            <option value="spectrum">Phổ kháng khuẩn</option>
+            <option value="adr">Tác dụng phụ (ADR)</option>
+          </select>
+        </div>
+        <div class="toolbar-group">
+          <span style="font-size: 0.88rem; color: var(--text-muted);">
+            Điểm: <b id="quizScore">0</b>/<b id="quizTotal">0</b>
+          </span>
+          <button class="btn" id="quizResetBtn">Làm lại</button>
+        </div>
+      </div>
+
+      <div class="quiz-card" id="quizCard"></div>
+    </section>
+
+    <!-- PANEL 4: BẢNG TRA CỨU -->
+    <section id="panel-ref" class="panel">
+      <div class="toolbar">
+        <div class="toolbar-group" style="flex: 1;">
+          <input type="text" id="refSearch" placeholder="Tìm nhanh tên thuốc, nhóm, phổ, hoặc ADR (vd: Vancomycin, đứt gân, MRSA...)" style="width: 100%; max-width: 460px;" />
+        </div>
+        <div class="toolbar-group">
+          <select id="refTarget" aria-label="Lọc theo đích tác động">
+            <option value="all">Tất cả đích tác động</option>
+            <option value="Vách tế bào">Vách tế bào</option>
+            <option value="Màng tế bào">Màng tế bào</option>
+            <option value="Ribosome 30S">Ribosome 30S</option>
+            <option value="Ribosome 50S">Ribosome 50S</option>
+            <option value="Acid Nucleic">Acid Nucleic</option>
+            <option value="Biến dưỡng (Acid Folic)">Biến dưỡng (Acid Folic)</option>
+          </select>
+        </div>
+      </div>
+      <div id="refList" class="ref-list"></div>
+    </section>
+  </div>
+
+  <script>
+    // Dữ liệu bám sát 100% nội dung bài giảng "Thuốc kháng sinh" (75 slides)
+    const ANTIBIOTICS = [
+      {
+        id: "penicillin",
+        group: "Penicillin (Nhóm β-lactam)",
+        target: "Vách tế bào",
+        slides: "Slide 8–10, 16",
+        drugs: "Penicillin G, V; Kháng tụ cầu: Methicilin, Oxacilin, Cloxacilin, Dicloxacilin, Nafcilin; Phổ TB: Ampicilin, Amoxicilin; Chống Pseudomonas: Ticarcilin, Piperacilin",
+        drugsShort: "Pen G/V, Oxacilin, Ampicilin, Amoxicilin, Ticarcilin, Piperacilin",
+        mechanism: "Cấu trúc tương tự D-Ala-D-Ala, gắn và ức chế men transpeptidase (PBP) → ngăn tạo cầu nối ngang tổng hợp vách tế bào.",
+        mechShort: "Ức chế transpeptidase (PBP), ngăn liên kết chéo vách peptidoglycan",
+        spectrum: "Pen G/V: cầu khuẩn Gram (+) (trừ chủng tiết penicillinase). Ampi/Amox: mở rộng Gram (–) (E. coli, H. influenzae, P. mirabilis). Ticarcilin, Piperacilin: diệt P. aeruginosa.",
+        spectrumShort: "Cầu khuẩn Gram (+); Ampi/Amox mở rộng Gram (–); Piperacilin/Ticarcilin trị Pseudomonas",
+        adr: "Dị ứng (mày đay, ban đỏ, mẩn ngứa, phù Quincke); độc thần kinh (kích thích, khó ngủ, bệnh não cấp: co giật, hôn mê); rối loạn tiêu hóa do loạn khuẩn ruột.",
+        adrShort: "Dị ứng (mày đay, phù Quincke), bệnh não cấp (co giật), loạn khuẩn ruột"
+      },
+      {
+        id: "cephalosporin",
+        group: "Cephalosporin (Nhóm β-lactam)",
+        target: "Vách tế bào",
+        slides: "Slide 8–9, 11–14, 16",
+        drugs: "TH1: Cefazolin, Cephalexin; TH2: Cefaclor, Cefprozil, Cefuroxim, Cefoxitin; TH3: Cefotaxim, Cefpodoxim, Ceftriaxon, Cefoperazon, Ceftazidim, Cefdinir; TH4: Cefepim; TH5: Ceftaroline; Mới: Cefiderocol",
+        drugsShort: "Cefazolin, Cephalexin, Cefuroxim, Cefotaxim, Ceftriaxon, Ceftazidim, Cefepim, Cefiderocol",
+        mechanism: "Ức chế transpeptidase (PBP) ngăn tổng hợp vách. Riêng Cefiderocol xâm nhập qua hệ thống vận chuyển sắt-siderophore, phá hủy vách từ bên trong.",
+        mechShort: "Ức chế PBP (Cefiderocol đi qua kênh vận chuyển sắt-siderophore)",
+        spectrum: "TH1 → TH3: Gram (+) giảm dần, Gram (–) tăng dần. Cefoxitin trị B. fragilis. Ceftazidim, Cefoperazon, Cefepim trị Pseudomonas. TH5 (Ceftaroline) trị MRSA. Cefiderocol trị Gram (–) đa kháng.",
+        spectrumShort: "TH1 Gram (+), TH3 Gram (–), Ceftazidim/Cefepim trị Pseudomonas, TH5 trị MRSA",
+        adr: "Dị ứng (mày đay, phù Quincke); bệnh não cấp (co giật, hôn mê); gây chảy máu do chống kết tập tiểu cầu của một số cephalosporin; rối loạn tiêu hóa.",
+        adrShort: "Dị ứng, bệnh não cấp, chảy máu (chống kết tập tiểu cầu), loạn khuẩn ruột"
+      },
+      {
+        id: "carbapenem_mono",
+        group: "Carbapenem & Monobactam (β-lactam)",
+        target: "Vách tế bào",
+        slides: "Slide 8, 15, 16",
+        drugs: "Carbapenem: Imipenem (+ Cilastatin), Meropenem, Doripenem, Ertapenem; Monobactam: Aztreonam",
+        drugsShort: "Imipenem (+ Cilastatin), Meropenem, Doripenem, Ertapenem, Aztreonam",
+        mechanism: "Ức chế men transpeptidase (PBP) ngăn liên kết chéo tổng hợp vách. Imipenem dễ bị hủy bởi men DHP-1 ở thận nên phối hợp Cilastatin.",
+        mechShort: "Ức chế PBP; Imipenem phối hợp Cilastatin tránh bị hủy bởi DHP-1 ở thận",
+        spectrum: "Carbapenem: phổ rất rộng trên hiếu khí và kỵ khí (Ertapenem yếu trên Pseudomonas & Acinetobacter). Aztreonam: chỉ Gram (–) hiếu khí (gồm Pseudomonas), không trị Gram (+) và kỵ khí.",
+        spectrumShort: "Carbapenem phổ rộng nhất (Ertapenem yếu Pseudomonas); Aztreonam chỉ Gram (–) hiếu khí",
+        adr: "Dị ứng (mày đay, phù Quincke); ADR thần kinh (kích thích, khó ngủ, bệnh não cấp gây co giật, hôn mê); rối loạn tiêu hóa do loạn khuẩn ruột.",
+        adrShort: "Dị ứng, bệnh não cấp (kích thích, co giật), loạn khuẩn ruột"
+      },
+      {
+        id: "glycopeptid",
+        group: "Nhóm Glycopeptid",
+        target: "Vách tế bào",
+        slides: "Slide 17–19, 75",
+        drugs: "Vancomycin, Teicoplanin",
+        drugsShort: "Vancomycin, Teicoplanin",
+        mechanism: "Phân tử lớn, gắn vào đuôi D-Ala-D-Ala của chuỗi pentapeptide → ức chế transpeptidation (Teicoplanin chặn cả transpeptidation và transglycosylation).",
+        mechShort: "Gắn vào đuôi D-Ala-D-Ala, chặn transpeptidation & tổng hợp vách",
+        spectrum: "Chủ yếu vi khuẩn Gram (+), đặc biệt điều trị MRSA (S. aureus kháng methicillin). Không có tác dụng trên trực khuẩn Gram (–) và Mycobacteria.",
+        spectrumShort: "Chuyên trị Gram (+) đặc biệt là MRSA; không trị trực khuẩn Gram (–)",
+        adr: "Vancomycin: Viêm tĩnh mạch, phản ứng giả dị ứng, độc tính trên tai và trên thận, phản vệ, sốt, rét run. Teicoplanin: Ban da, quá mẫn, giảm bạch cầu trung tính, độc tính trên tai.",
+        adrShort: "Độc tính trên tai và thận, viêm tĩnh mạch, phản ứng giả dị ứng"
+      },
+      {
+        id: "fosfomycin",
+        group: "Fosfomycin",
+        target: "Vách tế bào",
+        slides: "Slide 20",
+        drugs: "Fosfomycin",
+        drugsShort: "Fosfomycin",
+        mechanism: "Ức chế không hồi phục enzym enolpyruvate transferase → không tổng hợp N-acetylmuramic acid → không tổng hợp peptidoglycan.",
+        mechShort: "Ức chế không hồi phục enolpyruvate transferase (ngăn tạo N-acetylmuramic acid)",
+        spectrum: "Tác dụng trên cả vi khuẩn Gram (+) và Gram (–), hiệu quả cao trên nhiễm khuẩn đường tiết niệu.",
+        spectrumShort: "Gram (+) và Gram (–), hiệu quả trên nhiễm khuẩn đường tiết niệu",
+        adr: "Rối loạn tiêu hóa (tiêu chảy, đau bụng, buồn nôn, chán ăn); tăng men gan; phát ban, ngứa, giảm tiểu cầu; viêm kết mạc, phân lẫn máu, viêm kết tràng giả mạc.",
+        adrShort: "Rối loạn tiêu hóa, tăng men gan, giảm tiểu cầu, viêm kết tràng giả mạc"
+      },
+      {
+        id: "polypeptide",
+        group: "Nhóm Polypeptide",
+        target: "Màng tế bào",
+        slides: "Slide 23–24",
+        drugs: "Polymyxin B, Colistin (Polymyxin E)",
+        drugsShort: "Polymyxin B, Colistin (Polymyxin E)",
+        mechanism: "Gắn vào lipopolysaccharide (LPS) và phá vỡ màng ngoài tế bào vi khuẩn, xâm nhập vào bên trong.",
+        mechShort: "Gắn vào lipopolysaccharide (LPS) làm phá vỡ màng ngoài vi khuẩn",
+        spectrum: "Chủ yếu trên trực khuẩn Gram (–) (Enterobacter, E. coli, Klebsiella, Salmonella, Shigella, P. aeruginosa, Acinetobacter).",
+        spectrumShort: "Chủ yếu trực khuẩn Gram (–) (P. aeruginosa, Acinetobacter, Enterobacter...)",
+        adr: "Rất độc với thận; ức chế dẫn truyền thần kinh cơ (yếu cơ, ngừng thở), dị cảm, chóng mặt, nói lắp; quá mẫn khi dùng tại chỗ.",
+        adrShort: "Rất độc với thận; ức chế thần kinh cơ (yếu cơ, ngừng thở)"
+      },
+      {
+        id: "lipopeptide",
+        group: "Nhóm Lipopeptide",
+        target: "Màng tế bào",
+        slides: "Slide 25–26",
+        drugs: "Daptomycin",
+        drugsShort: "Daptomycin",
+        mechanism: "Phụ thuộc Ca2+: gắn và chèn vào màng tế bào → kết tập tạo lỗ trên màng → thoát ion K+ gây khử cực màng.",
+        mechShort: "Chèn vào màng tế bào (cần Ca2+), tạo lỗ thoát K+ gây khử cực màng",
+        spectrum: "Vi khuẩn Gram (+) hiếu khí và kỵ khí; có tác dụng trên các chủng vi khuẩn kháng Vancomycin.",
+        spectrumShort: "Gram (+) hiếu khí & kỵ khí, trị được chủng kháng Vancomycin",
+        adr: "Tiêu cơ vân, bệnh lý thần kinh cơ, gắn với các Surfactants ở phổi.",
+        adrShort: "Tiêu cơ vân, bệnh lý thần kinh cơ, gắn với Surfactants ở phổi"
+      },
+      {
+        id: "cyclin",
+        group: "Nhóm Cyclin (Tetracycline)",
+        target: "Ribosome 30S",
+        slides: "Slide 29–32, 74",
+        drugs: "Tetracycline, Doxycycline, Minocycline, Oxytetracycline, Chlortetracycline",
+        drugsShort: "Tetracycline, Doxycycline, Minocycline",
+        mechanism: "Gắn vào tiểu đơn vị 30S của ribosome, ngăn cản aminoacyl-tRNA gắn vào vị trí A trên phức hợp ribosome-mRNA.",
+        mechShort: "Gắn ribosome 30S, ngăn aminoacyl-tRNA gắn vào vị trí A",
+        spectrum: "Phổ rộng (Gram +, Gram –, hiếu khí, kỵ khí); vi khuẩn không điển hình (Rickettsia, Mycoplasma, Chlamydia, Legionella) và xoắn khuẩn (Borrelia, Treponema pallidum).",
+        spectrumShort: "Phổ rộng, vi khuẩn không điển hình (Mycoplasma, Chlamydia, Rickettsia) & xoắn khuẩn",
+        adr: "Gắn mạnh vào xương và răng (chậm phát triển trẻ em, hỏng & biến màu răng); kích ứng, loét thực quản; suy thận, viêm gan, ứ mật; tăng áp lực nội sọ ở trẻ nhỏ (nhất là với vitamin A liều cao); mẫn cảm ánh sáng.",
+        adrShort: "Biến màu răng/chậm phát triển xương, loét thực quản, tăng áp lực nội sọ, nhạy cảm ánh sáng"
+      },
+      {
+        id: "aminoglycoside",
+        group: "Nhóm Aminoglycoside",
+        target: "Ribosome 30S",
+        slides: "Slide 33–36, 74",
+        drugs: "Gentamycin, Amikacin, Tobramycin, Kanamycin, Neltimicin, Streptomycin",
+        drugsShort: "Gentamycin, Amikacin, Tobramycin, Kanamycin, Neltimicin, Streptomycin",
+        mechanism: "Gắn vào 30S: ức chế tạo phức hợp khởi đầu; gây đọc sai mã trên mARN tạo protein mất chức năng; ức chế tạo polysome từ monosome.",
+        mechShort: "Gắn ribosome 30S, gây đọc sai mã mARN & ức chế phức hợp khởi đầu",
+        spectrum: "Chủ yếu trực khuẩn Gram (–) (Tobramycin mạnh trên P. aeruginosa; Gentamycin mạnh trên Serratia; Amikacin ít bị men hủy). Streptomycin, Kanamycin, Amikacin diệt trực khuẩn lao.",
+        spectrumShort: "Trực khuẩn Gram (–); Streptomycin/Kanamycin/Amikacin trị trực khuẩn lao",
+        adr: "Độc tính trên thận, độc tính trên tai, độc tính thần kinh – cơ, phản ứng dị ứng.",
+        adrShort: "Độc tính trên thận, độc tính trên tai, độc tính thần kinh – cơ"
+      },
+      {
+        id: "macrolide",
+        group: "Nhóm Macrolide",
+        target: "Ribosome 50S",
+        slides: "Slide 37–40, 74",
+        drugs: "Erythromycin, Clarithromycin, Azithromycin, Roxithromycin, Spiramycin (Ketolide: Telithromycin)",
+        drugsShort: "Erythromycin, Clarithromycin, Azithromycin, Roxithromycin, Spiramycin",
+        mechanism: "Gắn thuận nghịch vào tiểu đơn vị 50S, ngăn chuyển peptidyl-tRNA từ vị trí A sang P (chặn đường hầm thoát chuỗi peptid), ngừng kéo dài chuỗi.",
+        mechShort: "Gắn thuận nghịch 50S, ngăn chuyển peptidyl-tRNA từ A sang P",
+        spectrum: "Gram (+) (liên cầu, tụ cầu, C. diphtheriae); không tác dụng phần lớn Gram (–) đường ruột; tốt trên vi khuẩn nội bào (M. pneumoniae, Legionella, C. trachomatis, C. jejuni) và một số Mycobacteria.",
+        spectrumShort: "Gram (+), vi khuẩn nội bào (Mycoplasma, Legionella, Chlamydia)",
+        adr: "Thường gặp nhất trên đường tiêu hóa (buồn nôn, nôn, đau bụng, tiêu chảy); chuyển hóa mạnh qua gan gây viêm gan, ứ mật; tỷ lệ thấp: điếc, loạn nhịp tim; dị ứng da.",
+        adrShort: "Rối loạn tiêu hóa, viêm gan ứ mật; hiếm: điếc, loạn nhịp tim"
+      },
+      {
+        id: "lincosamid",
+        group: "Nhóm Lincosamid",
+        target: "Ribosome 50S",
+        slides: "Slide 41–44, 74",
+        drugs: "Clindamycin, Lincomycin, Iboxamycin",
+        drugsShort: "Clindamycin, Lincomycin",
+        mechanism: "Gắn vào tiểu đơn vị 50S gây cản trở không gian (chặn đường hầm thoát chuỗi), ngăn vận chuyển acid amin nối dài chuỗi polypeptide.",
+        mechShort: "Gắn 50S gây cản trở không gian, ngăn nối dài chuỗi peptid",
+        spectrum: "Cầu khuẩn Gram (+) (pneumococci, S. pyogenes, S. aureus nhưng không hiệu quả trên MRSA); tốt trên vi khuẩn kỵ khí (B. fragilis, C. perfringens). Không diệt Gram (–) hiếu khí và VK không điển hình.",
+        spectrumShort: "Cầu khuẩn Gram (+) (trừ MRSA) & vi khuẩn kỵ khí (B. fragilis, C. perfringens)",
+        adr: "Thường gặp nhất: tiêu chảy, viêm đại tràng giả mạc do bùng phát Clostridium difficile; viêm gan, giảm bạch cầu đa nhân trung tính.",
+        adrShort: "Viêm đại tràng giả mạc do bùng phát C. difficile, tiêu chảy, giảm bạch cầu trung tính"
+      },
+      {
+        id: "oxazolidinon",
+        group: "Nhóm Oxazolidinon",
+        target: "Ribosome 50S",
+        slides: "Slide 45–46, 74",
+        drugs: "Linezolid, Tedizolid",
+        drugsShort: "Linezolid, Tedizolid",
+        mechanism: "Ngăn tạo phức hợp ribosome khởi đầu 50S/30S. Gắn vào rARN 23S của 50S (vị trí độc nhất → không có đề kháng chéo với các nhóm khác).",
+        mechShort: "Gắn rARN 23S (50S) ngăn phức hợp khởi đầu; không đề kháng chéo",
+        spectrum: "Vi khuẩn Gram (+) (staphylococci, streptococci, E. faecium kháng Vancomycin, Listeria...); hầu như không tác dụng trên Gram (–).",
+        spectrumShort: "Gram (+) đa kháng, kể cả E. faecium kháng Vancomycin",
+        adr: "Ức chế tủy xương → thiếu máu, giảm bạch cầu, giảm tiểu cầu; rối loạn tiêu hóa, đau đầu, phát ban.",
+        adrShort: "Ức chế tủy xương (thiếu máu, giảm bạch cầu, giảm tiểu cầu)"
+      },
+      {
+        id: "phenicol",
+        group: "Nhóm Phenicol",
+        target: "Ribosome 50S",
+        slides: "Slide 47–48, 74",
+        drugs: "Chloramphenicol, Thiamphenicol, Florfenicol",
+        drugsShort: "Chloramphenicol, Thiamphenicol",
+        mechanism: "Gắn vào tiểu đơn vị 50S, ức chế men peptidyl transferase ngăn hình thành liên kết peptid.",
+        mechShort: "Gắn 50S ức chế peptidyl transferase ngăn tạo liên kết peptid",
+        spectrum: "Phổ rộng nhưng đã kháng tỷ lệ cao và độc tính nghiêm trọng → hiện chỉ còn dùng nhiễm khuẩn tại chỗ ở mắt, da, niêm mạc.",
+        spectrumShort: "Phổ rộng (kháng cao & độc nặng → chỉ còn dùng tại chỗ mắt, da, niêm mạc)",
+        adr: "Bất sản tủy; Hội chứng xám (Grey-syndrome) gây tím tái, trụy mạch và có thể tử vong.",
+        adrShort: "Bất sản tủy, Hội chứng xám (Grey-syndrome) gây tím tái, trụy mạch"
+      },
+      {
+        id: "streptogramin",
+        group: "Nhóm Streptogramin",
+        target: "Ribosome 50S",
+        slides: "Slide 49, 74",
+        drugs: "Quinupristin / Dalfopristin (phối hợp tỷ lệ 3/7)",
+        drugsShort: "Quinupristin / Dalfopristin (3/7)",
+        mechanism: "Gắn vào tiểu đơn vị 50S, chặn đường hầm thoát chuỗi polypeptide ngăn kéo dài chuỗi.",
+        mechShort: "Gắn 50S chặn đường hầm thoát chuỗi polypeptide",
+        spectrum: "Cầu khuẩn Gram (+): liên cầu (kể cả đa kháng), phế cầu (kể cả kháng Penicillin), tụ cầu (nhạy hoặc kháng Methicillin), E. faecium. Hiện ít dùng do có thuốc khác tốt hơn.",
+        spectrumShort: "Cầu khuẩn Gram (+) đa kháng (liên cầu, phế cầu, tụ cầu, E. faecium)",
+        adr: "Ít được sử dụng phổ biến hiện nay do có nhiều thuốc khác tốt hơn (slide không nêu ADR riêng).",
+        adrShort: "Hiện ít dùng do đã có nhiều thuốc khác tốt hơn"
+      },
+      {
+        id: "quinolone",
+        group: "Nhóm Quinolone (Fluoroquinolone)",
+        target: "Acid Nucleic",
+        slides: "Slide 52–55",
+        drugs: "TH1: Acid Nalidixic, Cinoxacin; TH2: Norfloxacin, Ofloxacin, Ciprofloxacin; TH3: Levofloxacin, Moxifloxacin, Gatifloxacin; TH4: Trovafloxacin",
+        drugsShort: "Acid Nalidixic, Norfloxacin, Ofloxacin, Ciprofloxacin, Levofloxacin, Moxifloxacin",
+        mechanism: "Ức chế hoạt tính của DNA gyrase (Gram –) và Topoisomerase IV (Gram +), ngăn cản nhân đôi DNA vi khuẩn.",
+        mechShort: "Ức chế DNA gyrase và Topoisomerase IV",
+        spectrum: "TH1 & TH2-loại 1: Enterobacteriaceae. Ciprofloxacin: thêm VK không điển hình & P. aeruginosa (không diệt phế cầu). TH3 (quinolon hô hấp): thêm phế cầu & Gram (+). TH4: phổ rộng thêm kỵ khí.",
+        spectrumShort: "Ciprofloxacin trị Gram (–) & Pseudomonas; TH3 (Levo/Moxi) trị thêm phế cầu",
+        adr: "Viêm gân, đứt gân Asin; biến dạng sụn tiếp hợp (động vật non); TKTƯ (nhức đầu, kích động, co giật, hoang tưởng); kéo dài khoảng QT trên ECG; suy gan, suy thận, mẫn cảm ánh sáng.",
+        adrShort: "Viêm/đứt gân Asin, biến dạng sụn tiếp hợp, kéo dài QT, kích động/co giật"
+      },
+      {
+        id: "nitroimidazol",
+        group: "Nhóm 5-Nitro-imidazol",
+        target: "Acid Nucleic",
+        slides: "Slide 56–57",
+        drugs: "Metronidazole, Tinidazole, Ornidazole, Secnidazole, Fexinidazole",
+        drugsShort: "Metronidazole, Tinidazole, Ornidazole, Secnidazole",
+        mechanism: "Nhóm nitro bị khử hóa nhờ ferredoxin → sản phẩm khử có độc tính cao làm tổn thương DNA và protein nội bào.",
+        mechShort: "Bị khử bởi ferredoxin tạo chất độc phá hủy DNA & protein nội bào",
+        spectrum: "Đơn bào (Trichomonas, Giardia; slide 57 ghi thêm Chlamydia) và vi khuẩn kỵ khí (Bacteroides, Clostridium...). Không tác dụng trên vi khuẩn hiếu khí.",
+        spectrumShort: "Vi khuẩn kỵ khí & đơn bào (không tác dụng trên vi khuẩn hiếu khí)",
+        adr: "Rối loạn tiêu hóa (nôn, buồn nôn, vị kim loại, chán ăn); bệnh thần kinh ngoại biên, co giật, mất phối hợp; tác dụng giống disulfiram (không uống rượu khi dùng thuốc).",
+        adrShort: "Vị kim loại, bệnh thần kinh ngoại biên, hiệu ứng giống disulfiram (kiêng rượu)"
+      },
+      {
+        id: "cotrimoxazol",
+        group: "Nhóm Co-trimoxazol (Sulfonamide)",
+        target: "Biến dưỡng (Acid Folic)",
+        slides: "Slide 60–61",
+        drugs: "Trimethoprim / Sulfamethoxazole",
+        drugsShort: "Trimethoprim / Sulfamethoxazole",
+        mechanism: "Ức chế hiệp đồng 2 khâu tổng hợp acid folic: Sulfonamide cạnh tranh PABA (ức chế Dihydropteroate synthase); Trimethoprim ức chế Dihydrofolate reductase → ngừng tạo purines/DNA.",
+        mechShort: "Ức chế liên tiếp Dihydropteroate synthase (Sulfa) & Dihydrofolate reductase (TMP)",
+        spectrum: "Phổ rộng trên nhiều vi khuẩn Gram (+) và Gram (–) nhưng tỷ lệ kháng rất cao.",
+        spectrumShort: "Phổ rộng Gram (+) & Gram (–) nhưng tỷ lệ kháng rất cao",
+        adr: "Dị ứng da nặng (mày đay, phát ban, hội chứng Stevens-Johnson hoặc Lyell); viêm gan, vàng da, ứ mật, suy thận cấp; gây tán huyết ở người thiếu men G6PD.",
+        adrShort: "Hội chứng Stevens-Johnson / Lyell, tán huyết ở người thiếu G6PD, suy thận cấp"
+      },
+      {
+        id: "rifampin",
+        group: "Rifampin (Rifamycins) & Kháng lao",
+        target: "Acid Nucleic",
+        slides: "Slide 7, 21, 51, 62",
+        drugs: "Rifampin; Phác đồ lao: S (Streptomycin), R (Rifampin), H (Isoniazid), Z (Pyrazinamide), E (Ethambutol)",
+        drugsShort: "Rifampin (trong bộ kháng lao S, R, H, Z, E)",
+        mechanism: "Rifampin ức chế RNA Polymerase (ngăn tổng hợp RNA). (Trong sơ đồ Slide 21: Isoniazid ức chế tổng hợp Mycolic acid).",
+        mechShort: "Rifampin ức chế RNA Polymerase (Isoniazid ức chế tổng hợp Mycolic acid)",
+        spectrum: "Nằm trong nhóm thuốc điều trị bệnh lao (phối hợp nhiều thuốc để tăng hiệp đồng và giảm kháng thuốc).",
+        spectrumShort: "Thuốc điều trị trực khuẩn lao (phối hợp S-R-H-Z-E)",
+        adr: "Cần phối hợp thuốc trong điều trị lao để đạt tác dụng hiệp đồng (Slide 62, 70).",
+        adrShort: "Phối hợp đa thuốc trong phác đồ lao (Slide 62, 70)"
+      }
+    ];
+
+    // State & Persistence
+    const STORAGE_KEY = "yds_ks_mastered_v1";
+    let masteredSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+
+    function saveMastered() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...masteredSet]));
+      updateHeaderProgress();
+    }
+
+    function updateHeaderProgress() {
+      document.getElementById("masteredCount").textContent = masteredSet.size;
+      document.getElementById("totalCount").textContent = ANTIBIOTICS.length;
+    }
+
+    // Tabs
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    document.getElementById("resetProgressBtn").addEventListener("click", () => {
+      masteredSet.clear();
+      saveMastered();
+      renderFlashcard();
+    });
+
+    // ================= 1. FLASHCARD =================
+    let fcDeck = [];
+    let fcIndex = 0;
+    let fcFlipped = false;
+
+    function buildFlashcardDeck(shuffle = false) {
+      const target = document.getElementById("fcTarget").value;
+      const onlyUnknown = document.getElementById("fcOnlyUnknown").checked;
+
+      fcDeck = ANTIBIOTICS.filter((item) => {
+        if (target !== "all" && item.target !== target) return false;
+        if (onlyUnknown && masteredSet.has(item.id)) return false;
+        return true;
+      });
+
+      if (shuffle) {
+        for (let i = fcDeck.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [fcDeck[i], fcDeck[j]] = [fcDeck[j], fcDeck[i]];
+        }
+      }
+      fcIndex = 0;
+      fcFlipped = false;
+      renderFlashcard();
+    }
+
+    function renderFlashcard() {
+      const area = document.getElementById("flashcardArea");
+      const mode = document.getElementById("fcMode").value;
+
+      if (fcDeck.length === 0) {
+        area.innerHTML = `
+          <div class="empty-state">
+            <p><b>Không còn thẻ nào trong bộ lọc này!</b></p>
+            <p>Bạn đã đánh dấu nhớ hết các nhóm đang lọc, hoặc hãy bỏ chọn "Chỉ thẻ chưa nhớ".</p>
+          </div>`;
+        return;
+      }
+
+      const item = fcDeck[fcIndex];
+      const isMastered = masteredSet.has(item.id);
+
+      let frontTitle = "";
+      let frontSub = "";
+      if (mode === "group") {
+        frontTitle = item.group;
+        frontSub = `Đích tác động: ${item.target}`;
+      } else if (mode === "drugs") {
+        frontTitle = item.drugsShort;
+        frontSub = "Thuốc này thuộc nhóm nào? Cơ chế, phổ & ADR ra sao?";
+      } else if (mode === "mech") {
+        frontTitle = item.mechShort;
+        frontSub = `Đích: ${item.target} — Đây là cơ chế của nhóm nào?`;
+      } else {
+        frontTitle = item.adrShort;
+        frontSub = "ADR đặc trưng này gợi ý nhóm kháng sinh nào?";
+      }
+
+      const cardContent = !fcFlipped
+        ? `
+          <div class="flashcard-side-label">
+            <span>Mặt trước (Câu hỏi)</span>
+            <span class="badge">${item.target}</span>
+          </div>
+          <div class="flashcard-body">
+            <div class="flashcard-prompt">${frontTitle}</div>
+            <div class="flashcard-sub">${frontSub}</div>
+          </div>
+          <div class="flashcard-hint">Bấm vào thẻ hoặc nhấn phím Space để lật xem đáp án</div>
+        `
+        : `
+          <div class="flashcard-side-label">
+            <span>Đáp án · ${item.group}</span>
+            <span class="badge">${item.slides}</span>
+          </div>
+          <div class="flashcard-body">
+            <div class="answer-grid">
+              <div class="answer-item"><span class="lbl">Thuốc điển hình</span>${item.drugs}</div>
+              <div class="answer-item"><span class="lbl">Đích & Cơ chế (${item.target})</span>${item.mechanism}</div>
+              <div class="answer-item"><span class="lbl">Phổ kháng khuẩn</span>${item.spectrum}</div>
+              <div class="answer-item"><span class="lbl">Tác dụng phụ (ADR)</span>${item.adr}</div>
+            </div>
+          </div>
+          <div class="flashcard-hint">Bấm để úp thẻ lại</div>
+        `;
+
+      area.innerHTML = `
+        <div class="card-meta">
+          <span>Thẻ <b>${fcIndex + 1}</b> / ${fcDeck.length}</span>
+          <span class="badge ${isMastered ? "ok" : "warn"}">${isMastered ? "Đã nhớ" : "Cần ôn"}</span>
+        </div>
+        <div class="flashcard" id="flashcardBox" tabindex="0">${cardContent}</div>
+        <div class="card-actions">
+          <div style="display:flex; gap:8px;">
+            <button class="btn" id="fcPrevBtn" ${fcIndex === 0 ? "disabled" : ""}>← Trước</button>
+            <button class="btn" id="fcNextBtn" ${fcIndex === fcDeck.length - 1 ? "disabled" : ""}>Sau →</button>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-warn" id="fcMarkUnknown">Chưa nhớ — Ôn lại</button>
+            <button class="btn btn-ok" id="fcMarkKnown">✓ Đã nhớ</button>
+          </div>
+        </div>
+        <div class="kbd-tip">Phím tắt: Space (lật thẻ) · ← / → (chuyển thẻ)</div>
+      `;
+
+      document.getElementById("flashcardBox").addEventListener("click", () => {
+        fcFlipped = !fcFlipped;
+        renderFlashcard();
+      });
+
+      document.getElementById("fcPrevBtn").addEventListener("click", () => {
+        if (fcIndex > 0) {
+          fcIndex--;
+          fcFlipped = false;
+          renderFlashcard();
+        }
+      });
+
+      document.getElementById("fcNextBtn").addEventListener("click", () => {
+        if (fcIndex < fcDeck.length - 1) {
+          fcIndex++;
+          fcFlipped = false;
+          renderFlashcard();
+        }
+      });
+
+      document.getElementById("fcMarkUnknown").addEventListener("click", () => {
+        masteredSet.delete(item.id);
+        saveMastered();
+        if (fcIndex < fcDeck.length - 1) fcIndex++;
+        fcFlipped = false;
+        renderFlashcard();
+      });
+
+      document.getElementById("fcMarkKnown").addEventListener("click", () => {
+        masteredSet.add(item.id);
+        saveMastered();
+        if (document.getElementById("fcOnlyUnknown").checked) {
+          buildFlashcardDeck(false);
+          return;
+        }
+        if (fcIndex < fcDeck.length - 1) fcIndex++;
+        fcFlipped = false;
+        renderFlashcard();
+      });
+    }
+
+    document.getElementById("fcMode").addEventListener("change", () => {
+      fcFlipped = false;
+      renderFlashcard();
+    });
+    document.getElementById("fcTarget").addEventListener("change", () => buildFlashcardDeck(false));
+    document.getElementById("fcOnlyUnknown").addEventListener("change", () => buildFlashcardDeck(false));
+    document.getElementById("fcShuffleBtn").addEventListener("click", () => buildFlashcardDeck(true));
+
+    document.addEventListener("keydown", (e) => {
+      const flashActive = document.getElementById("panel-flashcard").classList.contains("active");
+      if (!flashActive || fcDeck.length === 0) return;
+      if (["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
+
+      if (e.code === "Space") {
+        e.preventDefault();
+        fcFlipped = !fcFlipped;
+        renderFlashcard();
+      } else if (e.code === "ArrowRight" && fcIndex < fcDeck.length - 1) {
+        fcIndex++;
+        fcFlipped = false;
+        renderFlashcard();
+      } else if (e.code === "ArrowLeft" && fcIndex > 0) {
+        fcIndex--;
+        fcFlipped = false;
+        renderFlashcard();
+      }
+    });
+
+    // ================= 2. NỐI TỪ (GHÉP CẶP) =================
+    let matchPairs = [];
+    let selectedLeft = null;
+    let selectedRight = null;
+    let matchedIds = new Set();
+    let matchMistakes = 0;
+
+    function shuffleArr(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function createMatchPairs(category) {
+      const pool = [];
+      ANTIBIOTICS.forEach((ab) => {
+        if (category === "drugs" || category === "mixed") {
+          pool.push({
+            uid: ab.id + "_drugs",
+            baseId: ab.id,
+            left: ab.drugsShort,
+            right: ab.group,
+            tag: "Thuốc ↔ Nhóm"
+          });
+        }
+        if (category === "mech" || category === "mixed") {
+          pool.push({
+            uid: ab.id + "_mech",
+            baseId: ab.id,
+            left: ab.group,
+            right: `[${ab.target}] ${ab.mechShort}`,
+            tag: "Nhóm ↔ Cơ chế"
+          });
+        }
+        if (category === "spectrum" || category === "mixed") {
+          pool.push({
+            uid: ab.id + "_spec",
+            baseId: ab.id,
+            left: ab.group,
+            right: ab.spectrumShort,
+            tag: "Nhóm ↔ Phổ"
+          });
+        }
+        if ((category === "adr" || category === "mixed") && ab.id !== "streptogramin" && ab.id !== "rifampin" && ab.id !== "carbapenem_mono") {
+          pool.push({
+            uid: ab.id + "_adr",
+            baseId: ab.id,
+            left: ab.id === "penicillin" ? "Nhóm β-lactam (Penicillin / Carbapenem)" : ab.group,
+            right: ab.adrShort,
+            tag: "Nhóm ↔ ADR"
+          });
+        }
+      });
+
+      // Chọn 5 cặp thuộc 5 nhóm khác nhau để không trùng lặp hay gây nhiễu trong cùng 1 bảng
+      const shuffled = shuffleArr(pool);
+      const picked = [];
+      const usedBase = new Set();
+      for (const p of shuffled) {
+        if (usedBase.has(p.baseId)) continue;
+        usedBase.add(p.baseId);
+        picked.push(p);
+        if (picked.length === 5) break;
+      }
+      return picked;
+    }
+
+    function startMatchRound() {
+      const cat = document.getElementById("matchCategory").value;
+      matchPairs = createMatchPairs(cat);
+      selectedLeft = null;
+      selectedRight = null;
+      matchedIds = new Set();
+      matchMistakes = 0;
+
+      const leftEl = document.getElementById("matchLeft");
+      const rightEl = document.getElementById("matchRight");
+      const fb = document.getElementById("matchFeedback");
+      fb.className = "match-feedback";
+      fb.textContent = "";
+
+      const leftItems = shuffleArr(matchPairs);
+      const rightItems = shuffleArr(matchPairs);
+
+      leftEl.innerHTML = leftItems.map((p) => `
+        <button class="match-tile" data-side="left" data-uid="${p.uid}">
+          <span>${p.left}</span>
+        </button>
+      `).join("");
+
+      rightEl.innerHTML = rightItems.map((p) => `
+        <button class="match-tile" data-side="right" data-uid="${p.uid}">
+          <span>${p.right}</span>
+        </button>
+      `).join("");
+
+      updateMatchStatus();
+
+      document.querySelectorAll(".match-tile").forEach((tile) => {
+        tile.addEventListener("click", () => handleMatchClick(tile));
+      });
+    }
+
+    function updateMatchStatus() {
+      document.getElementById("matchDone").textContent = matchedIds.size;
+      document.getElementById("matchMistakes").textContent = matchMistakes;
+    }
+
+    function handleMatchClick(tile) {
+      const uid = tile.dataset.uid;
+      const side = tile.dataset.side;
+      if (matchedIds.has(uid)) return;
+
+      if (side === "left") {
+        document.querySelectorAll('#matchLeft .match-tile').forEach((t) => t.classList.remove("selected"));
+        selectedLeft = tile;
+        tile.classList.add("selected");
+      } else {
+        document.querySelectorAll('#matchRight .match-tile').forEach((t) => t.classList.remove("selected"));
+        selectedRight = tile;
+        tile.classList.add("selected");
+      }
+
+      if (selectedLeft && selectedRight) {
+        const lTile = selectedLeft;
+        const rTile = selectedRight;
+        selectedLeft = null;
+        selectedRight = null;
+
+        const fb = document.getElementById("matchFeedback");
+
+        if (lTile.dataset.uid === rTile.dataset.uid) {
+          matchedIds.add(lTile.dataset.uid);
+          lTile.classList.remove("selected");
+          rTile.classList.remove("selected");
+          lTile.classList.add("matched");
+          rTile.classList.add("matched");
+          updateMatchStatus();
+
+          if (matchedIds.size === matchPairs.length) {
+            fb.className = "match-feedback show ok";
+            fb.innerHTML = `<b>Hoàn thành vòng nối từ!</b> Bạn đã ghép đúng cả 5/5 cặp (chọn nhầm ${matchMistakes} lần). Bấm <b>"Vòng mới"</b> để luyện tiếp nhé.`;
+          } else {
+            fb.className = "match-feedback";
+          }
+        } else {
+          matchMistakes++;
+          updateMatchStatus();
+          lTile.classList.remove("selected");
+          rTile.classList.remove("selected");
+          lTile.classList.add("wrong");
+          rTile.classList.add("wrong");
+          fb.className = "match-feedback show err";
+          fb.textContent = "Chưa khớp rồi, bạn thử ghép lại cặp khác nhé!";
+          setTimeout(() => {
+            lTile.classList.remove("wrong");
+            rTile.classList.remove("wrong");
+          }, 420);
+        }
+      }
+    }
+
+    document.getElementById("matchCategory").addEventListener("change", startMatchRound);
+    document.getElementById("newMatchBtn").addEventListener("click", startMatchRound);
+
+    // ================= 3. TRẮC NGHIỆM NHANH =================
+    const QUIZ_BANK = [
+      {
+        topic: "drugs",
+        q: "Kháng sinh nào thuộc Cephalosporin thế hệ 3 có hoạt tính trên trực khuẩn mủ xanh (Pseudomonas aeruginosa)?",
+        options: ["Cefazolin và Cephalexin", "Ceftazidim và Cefoperazon", "Cefuroxim và Cefaclor", "Cefotaxim và Cefpodoxim"],
+        answer: 1,
+        explain: "Slide 12: Ceftazidim và Cefoperazon là 2 thuốc Cephalosporin thế hệ 3 có hoạt tính trên P. aeruginosa."
+      },
+      {
+        topic: "mech",
+        q: "Cơ chế tác động chính của nhóm β-lactam là gì?",
+        options: [
+          "Gắn vào đuôi D-Ala-D-Ala để chặn transglycosylation",
+          "Ức chế men transpeptidase (PBP) ngăn liên kết chéo vách tế bào",
+          "Gắn vào tiểu đơn vị 30S gây đọc sai mã mARN",
+          "Gắn vào lipopolysaccharide (LPS) làm vỡ màng ngoài"
+        ],
+        answer: 1,
+        explain: "Slide 9, 75: β-lactam bắt chước D-Ala-D-Ala, gắn vào vị trí hoạt động của PBP (transpeptidase) làm gián đoạn liên kết chéo vách tế bào."
+      },
+      {
+        topic: "mech",
+        q: "Imipenem thường phải phối hợp với Cilastatin nhằm mục đích gì?",
+        options: [
+          "Mở rộng phổ sang tụ cầu kháng methicillin (MRSA)",
+          "Ngăn Imipenem bị phân hủy bởi dehydropeptidase ở ống thận",
+          "Giảm nguy cơ đứt gân Asin",
+          "Giảm độc tính trên tủy xương"
+        ],
+        answer: 1,
+        explain: "Slide 15: Imipenem bị bất hoạt bởi dehydropeptidase (DHP-1) ở ống thận nên phối hợp Cilastatin để ức chế men này."
+      },
+      {
+        topic: "spectrum",
+        q: "Nhóm Glycopeptid (Vancomycin, Teicoplanin) được sử dụng chủ yếu để điều trị vi khuẩn nào?",
+        options: [
+          "Trực khuẩn Gram (–) đường ruột và P. aeruginosa",
+          "Vi khuẩn kỵ khí và đơn bào",
+          "Vi khuẩn Gram (+), đặc biệt S. aureus kháng methicillin (MRSA)",
+          "Vi khuẩn không điển hình như Mycoplasma, Chlamydia"
+        ],
+        answer: 2,
+        explain: "Slide 17: Vancomycin, Teicoplanin dùng trị MRSA và các vi khuẩn Gram (+), không tác dụng trên trực khuẩn Gram (–) và Mycobacteria."
+      },
+      {
+        topic: "adr",
+        q: "Tác dụng phụ nào là đặc trưng kinh điển của nhóm Quinolone (Fluoroquinolone)?",
+        options: [
+          "Biến màu răng và loét thực quản",
+          "Viêm gân, đứt gân Asin và biến dạng sụn tiếp hợp",
+          "Viêm đại tràng giả mạc do C. difficile",
+          "Hội chứng xám (Grey-syndrome) và bất sản tủy"
+        ],
+        answer: 1,
+        explain: "Slide 55: Quinolone gây viêm gân, đứt gân Asin, biến dạng sụn tiếp hợp (trên động vật non) và kéo dài khoảng QT trên ECG."
+      },
+      {
+        topic: "adr",
+        q: "Kháng sinh nào thường gây viêm đại tràng giả mạc do bùng phát Clostridium difficile nhất?",
+        options: ["Clindamycin (nhóm Lincosamid)", "Gentamycin (nhóm Aminoglycoside)", "Colistin (nhóm Polypeptide)", "Metronidazole (nhóm 5-Nitro-imidazol)"],
+        answer: 0,
+        explain: "Slide 44: ADR thường gặp nhất của nhóm Lincosamid (Clindamycin) là tiêu chảy và viêm đại tràng giả mạc do bùng phát C. difficile."
+      },
+      {
+        topic: "mech",
+        q: "Nhóm Oxazolidinon (Linezolid) KHÔNG có đề kháng chéo với các nhóm kháng sinh khác vì lý do nào?",
+        options: [
+          "Đi qua hệ thống vận chuyển sắt-siderophore",
+          "Gắn vào vị trí độc nhất là rARN 23S trên tiểu đơn vị 50S",
+          "Gắn vào ion Ca2+ trên màng tế bào",
+          "Ức chế không hồi phục enolpyruvate transferase"
+        ],
+        answer: 1,
+        explain: "Slide 45: Linezolid gắn vào rARN 23S của 50S — vị trí liên kết độc nhất nên không có đề kháng chéo."
+      },
+      {
+        topic: "adr",
+        q: "Daptomycin (nhóm Lipopeptide) có lưu ý đặc biệt nào sau đây?",
+        options: [
+          "Gây tiêu cơ vân, bệnh lý thần kinh cơ và gắn với Surfactants ở phổi",
+          "Gây tăng áp lực nội sọ khi dùng chung với vitamin A",
+          "Gây tán huyết ở người thiếu men G6PD",
+          "Gây phản ứng giống disulfiram khi uống rượu"
+        ],
+        answer: 0,
+        explain: "Slide 26: Daptomycin diệt Gram (+) (kể cả chủng kháng Vancomycin), ADR gồm tiêu cơ vân, bệnh lý thần kinh cơ và gắn với Surfactants ở phổi."
+      },
+      {
+        topic: "spectrum",
+        q: "Nhóm 5-Nitro-imidazol (Metronidazole) KHÔNG có tác dụng trên đối tượng nào?",
+        options: ["Đơn bào (Trichomonas, Giardia)", "Vi khuẩn kỵ khí (Bacteroides, Clostridium)", "Vi khuẩn hiếu khí", "Cả đơn bào lẫn kỵ khí"],
+        answer: 2,
+        explain: "Slide 57: 5-Nitro-imidazol tác dụng trên đơn bào và vi khuẩn kỵ khí, hoàn toàn không tác dụng trên các vi khuẩn hiếu khí."
+      },
+      {
+        topic: "adr",
+        q: "Bệnh nhân thiếu men G6PD cần đặc biệt tránh nhóm kháng sinh nào sau đây vì nguy cơ tán huyết?",
+        options: ["Co-trimoxazol (Sulfonamide)", "Macrolide", "Glycopeptid", "Cephalosporin thế hệ 1"],
+        answer: 0,
+        explain: "Slide 61: Co-trimoxazol có ADR gây tán huyết ở người thiếu men G6PD và hội chứng Stevens-Johnson / Lyell."
+      },
+      {
+        topic: "mech",
+        q: "Nhóm Aminoglycoside tác động lên vi khuẩn theo cơ chế nào?",
+        options: [
+          "Ức chế RNA Polymerase",
+          "Gắn vào 30S gây đọc sai mã mARN và ức chế tạo phức hợp khởi đầu",
+          "Gắn vào 50S ức chế peptidyl transferase",
+          "Ức chế tổng hợp acid folic qua 2 bước liên tiếp"
+        ],
+        answer: 1,
+        explain: "Slide 34: Aminoglycoside gắn 30S, ức chế hình thành phức hợp khởi đầu, gây đọc sai mã mARN tạo protein mất chức năng và ức chế tạo polysome."
+      },
+      {
+        topic: "drugs",
+        q: "Những thuốc nào trong nhóm Aminoglycoside có phổ tác dụng trên trực khuẩn lao?",
+        options: [
+          "Gentamycin và Tobramycin",
+          "Streptomycin, Kanamycin và Amikacin",
+          "Neltimicin và Tobramycin",
+          "Chỉ có Gentamycin"
+        ],
+        answer: 1,
+        explain: "Slide 35: Streptomycin, Kanamycin và Amikacin có phổ tác dụng trên trực khuẩn lao."
+      },
+      {
+        topic: "adr",
+        q: "Vì sao Chloramphenicol (nhóm Phenicol) hiện nay chỉ còn dùng tại chỗ (mắt, da, niêm mạc)?",
+        options: [
+          "Do gây kéo dài khoảng QT và đứt gân Asin",
+          "Do tỷ lệ kháng cao và độc tính nặng (bất sản tủy, Hội chứng xám)",
+          "Do bị men DHP-1 ở thận phá hủy",
+          "Do gây vàng răng ở trẻ nhỏ"
+        ],
+        answer: 1,
+        explain: "Slide 48: Phenicol bị kháng tỷ lệ cao và gây bất sản tủy, Hội chứng xám (Grey-syndrome) nên chỉ còn dùng tại chỗ."
+      },
+      {
+        topic: "adr",
+        q: "Nhóm kháng sinh nào gây biến màu răng, hỏng răng, chậm phát triển ở trẻ em và có thể gây loét thực quản khi uống?",
+        options: ["Nhóm Macrolide", "Nhóm Cyclin (Tetracycline)", "Nhóm Oxazolidinon", "Nhóm Polypeptide"],
+        answer: 1,
+        explain: "Slide 32: Nhóm Cyclin gắn mạnh vào xương và răng, gây loét thực quản, tăng áp lực nội sọ (khi dùng với vit A liều cao) và mẫn cảm ánh sáng."
+      },
+      {
+        topic: "spectrum",
+        q: "Kháng sinh nào sau đây thuộc nhóm Quinolone thế hệ 3 (quinolon hô hấp, có tác dụng thêm trên phế cầu và Gram +)?",
+        options: ["Acid Nalidixic", "Norfloxacin", "Ciprofloxacin", "Levofloxacin và Moxifloxacin"],
+        answer: 3,
+        explain: "Slide 54: Quinolon thế hệ 3 gồm Levofloxacin, Sparfloxacin, Gatifloxacin, Moxifloxacin (gọi là quinolon hô hấp do tác dụng thêm trên phế cầu)."
+      },
+      {
+        topic: "mech",
+        q: "Cefiderocol có điểm đặc biệt gì trong cơ chế xâm nhập vào vi khuẩn Gram âm đa kháng?",
+        options: [
+          "Đi qua hệ thống vận chuyển sắt-siderophore để phá hủy vách từ bên trong",
+          "Khử nhóm nitro nhờ ferredoxin",
+          "Tạo lỗ trên màng nhờ gắn Ca2+",
+          "Ức chế men Dihydrofolate reductase"
+        ],
+        answer: 0,
+        explain: "Slide 14: Cefiderocol (nhóm Cephalosporin) xâm nhập qua hệ thống vận chuyển sắt-siderophore, phá hủy vách từ bên trong."
+      }
+    ];
+
+    let quizPool = [];
+    let quizIdx = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+
+    function initQuiz() {
+      const topic = document.getElementById("quizTopic").value;
+      quizPool = shuffleArr(
+        topic === "all" ? QUIZ_BANK : QUIZ_BANK.filter((q) => q.topic === topic)
+      );
+      quizIdx = 0;
+      quizScore = 0;
+      quizAnswered = false;
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      const card = document.getElementById("quizCard");
+      document.getElementById("quizScore").textContent = quizScore;
+      document.getElementById("quizTotal").textContent = quizPool.length;
+
+      if (quizIdx >= quizPool.length) {
+        card.innerHTML = `
+          <div style="text-align:center; padding: 18px 8px;">
+            <h2 style="margin:0 0 8px;">Hoàn thành bài trắc nghiệm!</h2>
+            <p style="color:var(--text-muted); margin:0 0 16px;">Bạn trả lời đúng <b>${quizScore} / ${quizPool.length}</b> câu.</p>
+            <button class="btn btn-primary" id="quizRestartBtn">Làm lượt mới</button>
+          </div>`;
+        document.getElementById("quizRestartBtn").addEventListener("click", initQuiz);
+        return;
+      }
+
+      const q = quizPool[quizIdx];
+      const topicNames = { drugs: "Thuốc điển hình", mech: "Cơ chế", spectrum: "Phổ kháng khuẩn", adr: "ADR" };
+
+      card.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.85rem; color:var(--text-muted);">
+          <span>Câu <b>${quizIdx + 1}</b> / ${quizPool.length}</span>
+          <span class="badge">${topicNames[q.topic] || "Tổng hợp"}</span>
+        </div>
+        <div class="quiz-q">${q.q}</div>
+        <div class="quiz-options">
+          ${q.options.map((opt, idx) => `<button class="quiz-opt" data-idx="${idx}">${String.fromCharCode(65 + idx)}. ${opt}</button>`).join("")}
+        </div>
+        <div class="quiz-explain" id="quizExplain"></div>
+        <div style="margin-top:14px; display:flex; justify-content:flex-end;">
+          <button class="btn btn-primary" id="quizNextBtn" style="display:none;">Câu tiếp theo →</button>
+        </div>
+      `;
+
+      quizAnswered = false;
+      document.querySelectorAll(".quiz-opt").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (quizAnswered) return;
+          quizAnswered = true;
+          const chosen = Number(btn.dataset.idx);
+          const allOpts = document.querySelectorAll(".quiz-opt");
+          allOpts.forEach((b) => (b.disabled = true));
+
+          if (chosen === q.answer) {
+            btn.classList.add("correct");
+            quizScore++;
+            document.getElementById("quizScore").textContent = quizScore;
+          } else {
+            btn.classList.add("wrong");
+            allOpts[q.answer].classList.add("correct");
+          }
+
+          const exp = document.getElementById("quizExplain");
+          exp.classList.add("show");
+          exp.innerHTML = `<b>Giải thích:</b> ${q.explain}`;
+          document.getElementById("quizNextBtn").style.display = "inline-block";
+        });
+      });
+
+      document.getElementById("quizNextBtn").addEventListener("click", () => {
+        quizIdx++;
+        renderQuiz();
+      });
+    }
+
+    document.getElementById("quizTopic").addEventListener("change", initQuiz);
+    document.getElementById("quizResetBtn").addEventListener("click", initQuiz);
+
+    // ================= 4. BẢNG TRA CỨU =================
+    function renderRef() {
+      const q = document.getElementById("refSearch").value.trim().toLowerCase();
+      const target = document.getElementById("refTarget").value;
+      const list = document.getElementById("refList");
+
+      const filtered = ANTIBIOTICS.filter((ab) => {
+        if (target !== "all" && ab.target !== target) return false;
+        if (!q) return true;
+        const blob = `${ab.group} ${ab.drugs} ${ab.mechanism} ${ab.spectrum} ${ab.adr} ${ab.target}`.toLowerCase();
+        return blob.includes(q);
+      });
+
+      if (filtered.length === 0) {
+        const safeQ = q.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+        list.innerHTML = `<div class="empty-state">Không tìm thấy nhóm kháng sinh phù hợp với từ khóa "<b>${safeQ}</b>".</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map((ab) => `
+        <div class="ref-card">
+          <div class="ref-head">
+            <span class="ref-title">${ab.group}</span>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <span class="badge">${ab.target}</span>
+              <span class="badge ok">${ab.slides}</span>
+            </div>
+          </div>
+          <div class="ref-grid">
+            <div class="ref-box"><b>Thuốc điển hình</b>${ab.drugs}</div>
+            <div class="ref-box"><b>Cơ chế tác động</b>${ab.mechanism}</div>
+            <div class="ref-box"><b>Phổ kháng khuẩn</b>${ab.spectrum}</div>
+            <div class="ref-box"><b>Tác dụng phụ (ADR)</b>${ab.adr}</div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("refSearch").addEventListener("input", renderRef);
+    document.getElementById("refTarget").addEventListener("change", renderRef);
+
+    // Init all
+    updateHeaderProgress();
+    buildFlashcardDeck(false);
+    startMatchRound();
+    initQuiz();
+    renderRef();
+  </script>
+</body>
+</html>
